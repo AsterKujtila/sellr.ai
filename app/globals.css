@@ -1,0 +1,524 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   SELLR.ai — DESIGN TOKENS
+============================================================ */
+:root {
+  --cream: #f0ede8;
+  --cream-dark: #e8e4de;
+  --cream-mid: #ddd8d0;
+  --brown: #2a1a14;
+  --brown-mid: #5a3a2e;
+  --brown-light: #8a7a74;
+  --terracotta: #c4724a;
+  --terra-light: #e8956d;
+  --terra-subtle: #f5e8e0;
+  --terra-bg: rgba(196,114,74,0.10);
+  --border: #e0d8d0;
+  --white: #ffffff;
+  --dark-footer: #1a0a08;
+  --dark-hero: #2d3a45;
+  --dark-card1: #1a2e1a;
+  --dark-card2: #0d1f0d;
+  
+  --shadow-sm: 0 2px 8px rgba(42,26,20,0.06);
+  --shadow-md: 0 8px 32px rgba(42,26,20,0.10);
+  --shadow-lg: 0 24px 64px rgba(42,26,20,0.14);
+  --shadow-xl: 0 40px 80px rgba(42,26,20,0.18);
+  --glow-terra: 0 0 40px rgba(196,114,74,0.20);
+  
+  --ease-spring: cubic-bezier(0.22,1,0.36,1);
+  
+  --background: var(--cream);
+  --foreground: var(--brown);
+  --card: #f5f2ed;
+  --card-foreground: var(--brown);
+  --primary: var(--terracotta);
+  --primary-foreground: #ffffff;
+  --secondary: var(--dark-hero);
+  --secondary-foreground: #ffffff;
+  --muted: var(--cream-dark);
+  --muted-foreground: var(--brown-mid);
+  --accent: var(--terracotta);
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --border: var(--border);
+  --input: var(--cream-dark);
+  --ring: var(--terracotta);
+  --radius: 1rem;
+}
+
+@theme inline {
+  --font-sans: 'Figtree', var(--font-figtree), system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', var(--font-mono), monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================================
+   BASE STYLES
+============================================================ */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  body {
+    font-family: 'Figtree', var(--font-figtree), system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  ::selection {
+    background: rgba(196,114,74,0.18);
+    color: var(--brown);
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+============================================================ */
+.font-fraunces {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-figtree {
+  font-family: 'Figtree', var(--font-figtree), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', var(--font-mono), monospace;
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+============================================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes wordReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes meshDrift {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  25% { transform: translate(3%,-4%) scale(1.06); }
+  50% { transform: translate(-2%,3%) scale(0.97); }
+  75% { transform: translate(4%,2%) scale(1.04); }
+}
+
+@keyframes dotPing {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes dotBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes scanLine {
+  0% { top: -1%; }
+  100% { top: 101%; }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes checkBounce {
+  from { transform: scale(0); opacity: 0; }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0,0); }
+  10% { transform: translate(-3%,-4%); }
+  20% { transform: translate(4%,3%); }
+  30% { transform: translate(-2%,5%); }
+  40% { transform: translate(5%,-2%); }
+  50% { transform: translate(-4%,4%); }
+  60% { transform: translate(3%,-5%); }
+  70% { transform: translate(-5%,2%); }
+  80% { transform: translate(2%,4%); }
+  90% { transform: translate(4%,-3%); }
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: floatBadge 3s ease-in-out infinite;
+}
+
+.animate-mesh-drift {
+  animation: meshDrift 20s ease-in-out infinite;
+}
+
+.animate-dot-bounce {
+  animation: dotBounce 0.7s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scanLine 8s linear infinite;
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1s step-end infinite;
+}
+
+.animate-check-bounce {
+  animation: checkBounce 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.animate-msg-in {
+  animation: msgIn 0.3s var(--ease-spring);
+}
+
+/* ============================================================
+   BUTTON STYLES
+============================================================ */
+.btn-terra {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--terracotta);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.28s var(--ease-spring);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-terra:hover {
+  background: var(--terra-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md), var(--glow-terra);
+}
+
+.btn-terra:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.30);
+  cursor: pointer;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-2px);
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.btn-outline-brown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--brown);
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(42,26,20,0.25);
+  cursor: pointer;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.btn-outline-brown:hover {
+  border-color: var(--brown);
+  background: rgba(42,26,20,0.05);
+  transform: translateY(-2px);
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  cursor: pointer;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.btn-outline-white:hover {
+  border-color: rgba(255,255,255,0.80);
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring);
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   SELLR THINKING COMPONENT
+============================================================ */
+.sellr-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--brown);
+  color: #fff;
+  padding: 0 20px;
+  height: 44px;
+  border-radius: 999px;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.st-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.st-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  animation: dotBounce 0.7s ease-in-out infinite;
+}
+
+.st-dot:nth-child(2) { animation-delay: 0.15s; }
+.st-dot:nth-child(3) { animation-delay: 0.30s; }
+
+/* Breathing animation for SellrThinking pill */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* Spring in animation */
+@keyframes springIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  60% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade in left animation */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Draw check animation */
+@keyframes drawCheck {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to { background-position: 200% center; }
+}
+
+/* Message fade transition */
+@keyframes fadeMessage {
+  0% { opacity: 0; transform: translateY(4px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.animate-fade-message {
+  animation: fadeMessage 2.5s ease-in-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s var(--ease-spring) forwards;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.5s var(--ease-spring) forwards;
+}
+
+.animate-spring-in {
+  animation: springIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-shimmer:hover {
+  background: linear-gradient(90deg, transparent 0%, rgba(196,114,74,0.06) 50%, transparent 100%);
+  background-size: 200% auto;
+  animation: shimmer 0.6s ease-out;
+}
+
+/* Stagger delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Scale helper for breathing */
+.scale-80 { transform: scale(0.8); }
+
+/* ============================================================
+   GRAIN TEXTURE OVERLAY
+============================================================ */
+.grain-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  animation: grain 8s steps(10) infinite;
+}
